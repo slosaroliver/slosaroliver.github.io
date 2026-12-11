@@ -363,7 +363,7 @@ const CATS = [
   { id: 'groceries',   label: 'groceries',    icon: ICONS.groceries,
     keys: ['grocery','groceries','supermarket','lidl','aldi','tesco','kaufland','billa','spar','rewe','coop','jednota','potraviny','market','produce','food shop','food shopping','veggies','vegetables','fruit','meat','bread','milk','cheese','eggs','butter','ciabatta','pecivo','rohlik',
       // drinks & snacks bought at the shop (merged in 2026-11)
-      'mineralka','monster','hell','hellko','kofola','birell','malinovka','juice','smoothie','kombucha','radler',
+      'mineralka','monster','hell','hellko','kofola','birell','malinovka','juice','smoothie','kombucha','radler','pepsi','cola','fanta','sprite',
       'snack','snacks','nanuk','zmrzlina','zmrzka','cukriky','cukrik','sladkosti','keksy','cokolada','chips','chipsy','candy','sweets','ice cream','popsicle','dezert','kolac','muffin','donut','oplatka'] },
   { id: 'eating-out',  label: 'eating & drinking out', icon: ICONS.eatingOut,
     keys: ['lunch','dinner','brunch','breakfast','restaurant','takeaway','take away','takeout','burger','pizza','sushi','ramen','pasta','kebab','gyros','mcdonald','kfc','subway','chipotle','nandos','wagamama','bistro','diner','ate out','eating out','food out','thai','indian','chinese','mexican','italian','obed','vecera','ranajky','jedlo','jedlo vonku','obed vonku','bufet','bold food',
@@ -380,7 +380,7 @@ const CATS = [
   { id: 'subscriptions', label: 'subscriptions', icon: ICONS.subscriptions,
     keys: ['subscription','predplatne','icloud','claude','chatgpt','openai','wolt','dennik','dennikn','denikn','spotify','netflix','hbo','disney','youtube','apple music','apple tv','google one','dropbox','notion','microsoft','patreon'] },
   { id: 'health',      label: 'health',       icon: ICONS.health,
-    keys: ['pharmacy','doctor','medicine','gym','dentist','hospital','drug','drugs','vitamin','vitamins','physio','therapy','massage','optician','glasses','contact lenses','health','workout','gymbeam','lekaren','lekar','zubar','nemocnica','vitaminy','protein','kreatin','fitko'] },
+    keys: ['pharmacy','doctor','medicine','gym','dentist','hospital','drug','drugs','vitamin','vitamins','physio','therapy','massage','optician','glasses','contact lenses','health','workout','gymbeam','lekaren','lekar','zubar','nemocnica','vitaminy','protein','kreatin','fitko','skumavka','pasiky','pasik'] },
   { id: 'personal-care', label: 'personal care', icon: ICONS.personalCare,
     keys: ['barber','barberka','holic','holicstvo','kadernik','kadernictvo','dm','drogeria','drugstore','cistiaren','cleaners','dry clean','kozmetika','cosmetics','manikura','pedikura','salon','sampon','refresh'] },
   { id: 'rent',        label: 'rent & bills', icon: ICONS.rent,
@@ -427,12 +427,15 @@ function recategorizeAll() {
 recategorizeAll();
 
 // One-time corrections to specific past entries (matched by date + description + amount), applied once per device.
-const DATA_FIXES_VERSION = '2026-11-12-a';
+const DATA_FIXES_VERSION = '2026-12-11-a';
 const DATA_FIXES = [
   { date: '2026-10-20', desc: 'bali trip',    amount: 623,   set: { catId: 'from-savings', manual: true } },
   { date: '2026-09-21', desc: 'nhd',          amount: 1.09,  set: { desc: 'mhd', catId: 'transport' } },
   { date: '2026-09-03', desc: 'apple icloud', amount: 11.99, set: { desc: 'macrofactor', catId: 'subscriptions' } },
   { date: '2026-11-03', desc: 'apple icloud', amount: 11.99, set: { desc: 'macrofactor', catId: 'subscriptions' } },
+  { date: '2026-11-15', desc: 'skumavka na moč', amount: 0.55, set: { catId: 'health' } },
+  { date: '2026-11-27', desc: 'ph pasiky',       amount: 6.90, set: { catId: 'health' } },
+  { date: '2026-11-16', desc: 'pepsi',           amount: 1.04, set: { catId: 'groceries', manual: false } },
 ];
 function applyDataFixes() {
   try {
