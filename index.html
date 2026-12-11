@@ -437,40 +437,8 @@ function recategorizeAll() {
 }
 recategorizeAll();
 
-// One-time corrections to specific past entries (matched by date + description + amount), applied once per device.
-const DATA_FIXES_VERSION = '2026-12-11-c';
-const DATA_FIXES = [
-  { date: '2026-10-20', desc: 'bali trip',    amount: 623,   set: { catId: 'from-savings', manual: true } },
-  { date: '2026-09-21', desc: 'nhd',          amount: 1.09,  set: { desc: 'mhd', catId: 'transport' } },
-  { date: '2026-09-03', desc: 'apple icloud', amount: 11.99, set: { desc: 'macrofactor', catId: 'subscriptions' } },
-  { date: '2026-11-03', desc: 'apple icloud', amount: 11.99, set: { desc: 'macrofactor', catId: 'subscriptions' } },
-  { date: '2026-11-15', desc: 'skumavka na moč', amount: 0.55, set: { catId: 'health' } },
-  { date: '2026-11-27', desc: 'ph pasiky',       amount: 6.90, set: { catId: 'health' } },
-  { date: '2026-11-16', desc: 'pepsi',           amount: 1.04, set: { catId: 'groceries', manual: false } },
-  { date: '2026-11-14', desc: 'flaška pre viv',  amount: 35,   set: { catId: 'gifts', manual: true } },
-];
-// Entries the user forgot to log. Added once; skipped if the same id, or the same date + description + amount, already exists.
-const DATA_ADDS = [
-  { id: 20261119000999, date: '2026-11-19', ts: Date.UTC(2026, 10, 19, 12), amount: 9.99, desc: 'icloud', catId: 'subscriptions' },
-];
-function applyDataFixes() {
-  try {
-    if (localStorage.getItem('spend_fixes') === DATA_FIXES_VERSION) return;
-    const data = loadData();
-    for (const f of DATA_FIXES) {
-      const e = data.find(x => x.date === f.date && x.desc.trim().toLowerCase() === f.desc && Math.abs(x.amount - f.amount) < 0.005);
-      if (e) Object.assign(e, f.set);
-    }
-    for (const a of DATA_ADDS) {
-      const exists = data.some(x => x.id === a.id ||
-        (x.date === a.date && x.desc.trim().toLowerCase() === a.desc && Math.abs(x.amount - a.amount) < 0.005));
-      if (!exists) data.push({ ...a });
-    }
-    saveData(data);
-    localStorage.setItem('spend_fixes', DATA_FIXES_VERSION);
-  } catch(e) {}
-}
-applyDataFixes();
+// Corrections to past entries are made in the app (tap an entry to edit) — never hardcode personal data here:
+// this repo is public. Fixes already applied stay in localStorage ('spend_data').
 
 function dateStr(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function todayStr() { return dateStr(new Date()); }
