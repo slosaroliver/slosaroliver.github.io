@@ -456,7 +456,7 @@ const DAYS = ['sunday','monday','tuesday','wednesday','thursday','friday','satur
 const MON = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 const PAYDAY = 12; // regular payday; a salary cycle runs payday → day before next payday
-const PAYDAY_OVERRIDES = { '2026-09': 11 }; // months paid on a different day — keep in sync with exports/build_master.py
+const PAYDAY_OVERRIDES = { '2026-09': 11, '2026-12': 11 }; // months paid on a different day — keep in sync with exports/build_master.py
 function paydayOf(y, m) { // m is 0-based
   const key = `${y}-${String(m + 1).padStart(2, '0')}`;
   return new Date(y, m, PAYDAY_OVERRIDES[key] || PAYDAY);
